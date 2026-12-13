@@ -5,68 +5,75 @@ Add county, FIPS, and geometry to data frame with zip codes
 ## Usage
 
 ``` r
-add_counties(df, state, zip, fips = FALSE, geo = FALSE, sf = FALSE)
+add_counties(
+  x,
+  col_state = "state",
+  col_zip = "zip",
+  fips = FALSE,
+  geo = FALSE,
+  sf = FALSE
+)
 ```
 
 ## Arguments
 
-- df:
+- x:
 
-  data frame
+  `<data.frame>` with at least two columns: state abbreviations & zip
+  codes
 
-- state:
+- col_state:
 
-  bare column name column containing state abbreviations
+  `<character>` name of column containing state abbreviations
 
-- zip:
+- col_zip:
 
-  bare column name containing zip codes
+  `<character>` name of column containing zip codes
 
 - fips:
 
-  add county FIPS code column, default is `FALSE`
+  `<logical>` add county FIPS code column, default is `FALSE`
 
 - geo:
 
-  add county geometry column, default is `FALSE`
+  `<logical>` add county geometry column, default is `FALSE`
 
 - sf:
 
-  convert to an `sf` object, default is `FALSE`
+  `<logical>` convert to an `sf` object, default is `FALSE`
 
 ## Examples
 
 ``` r
-(ex <- dplyr::tibble(state = "GA", zip = "31605"))
+(x <- dplyr::tibble(state = "GA", zip = "31605"))
 #> # A tibble: 1 × 2
 #>   state zip  
 #>   <chr> <chr>
 #> 1 GA    31605
 
 # Add county and latitude/longitude
-ex |> add_counties(state, zip)
+x |> add_counties("state", "zip")
 #> # A tibble: 1 × 5
 #>   state zip   county    lat   lng
-#>   <chr> <chr> <chr>   <dbl> <dbl>
+#> * <chr> <chr> <chr>   <dbl> <dbl>
 #> 1 GA    31605 Lowndes  31.0 -83.2
 
 # Add county FIPS
-ex |> add_counties(state, zip, fips = TRUE)
+x |> add_counties("state", "zip", fips = TRUE)
 #> # A tibble: 1 × 6
 #>   state zip   county    lat   lng county_fips
-#>   <chr> <chr> <chr>   <dbl> <dbl> <chr>      
+#> * <chr> <chr> <chr>   <dbl> <dbl> <chr>      
 #> 1 GA    31605 Lowndes  31.0 -83.2 13185      
 
-# Add county `geometry` column,
-# based on county FIPS column
-ex |> add_counties(state, zip, fips = TRUE, geo = TRUE)
+# Add county `geometry` column
+x |> add_counties("state", "zip", fips = TRUE, geo = TRUE)
 #> # A tibble: 1 × 7
-#>   state zip   county    lat   lng county_fips geometry  
-#>   <chr> <chr> <chr>   <dbl> <dbl> <chr>       <list>    
-#> 1 GA    31605 Lowndes  31.0 -83.2 13185       <list [1]>
+#>   state zip   county    lat   lng county_fips geometry
+#>   <chr> <chr> <chr>   <dbl> <dbl> <chr>       <list>  
+#> 1 GA    31605 Lowndes  31.0 -83.2 13185       <XY>    
 
 # Convert to an `sf` object
-ex |> add_counties(state, zip, fips = TRUE, geo = TRUE, sf = TRUE)
+x |> add_counties("state", "zip", fips = TRUE, geo = TRUE, sf = TRUE)
 #> Simple feature collection with 1 feature and 4 fields
 #> Geometry type: POINT
 #> Dimension:     XY

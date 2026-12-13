@@ -1,5 +1,14 @@
 # Changelog
 
+## fuimus 0.0.6.9002
+
+- refactored
+  [`add_counties()`](https://andrewallenbruce.github.io/fuimus/reference/add_counties.md)
+- tidying up
+- bumped dependencies, including R (4.3.0)
+- added `ccn` to
+  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
+
 ## fuimus 0.0.6.9001
 
 - tidying up
