@@ -2,7 +2,7 @@
 % Please edit documentation in R/base.R
 \name{colon}
 \alias{colon}
-\title{Create Integer Sequence Beginning at 1}
+\title{Create Integer Sequence}
 \usage{
 colon(n)
 }
@@ -13,7 +13,7 @@ colon(n)
 \verb{<integer>} vector of numbers from 1 to \code{n}
 }
 \description{
-Create Integer Sequence Beginning at 1
+Create Integer Sequence
 }
 \examples{
 colon(50)
@@ -25,11 +25,10 @@ colon(0 + 150 - 145)
 colon(20.9)
 
 colon(20.1)
-
 }
 \seealso{
-Other base: 
-\code{\link{interpolate}()}
+Other base:
+\code{\link[=interpolate]{interpolate()}}
 }
 \concept{base}
 \keyword{helpers}

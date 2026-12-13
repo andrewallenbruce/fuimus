@@ -44,8 +44,8 @@ df |>
 
 }
 \seealso{
-Other base: 
-\code{\link{colon}()}
+Other base:
+\code{\link[=colon]{colon()}}
 }
 \concept{base}
 \keyword{maths}

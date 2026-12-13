@@ -24,8 +24,8 @@ x[collapse::whichv(purrr::map_lgl(x, is_valid_npi), TRUE)]
 
 }
 \seealso{
-Other mock: 
-\code{\link{mock_forager}()},
-\code{\link{mock_provider}()}
+Other mock:
+\code{\link[=mock_forager]{mock_forager()}},
+\code{\link[=mock_provider]{mock_provider()}}
 }
 \concept{mock}

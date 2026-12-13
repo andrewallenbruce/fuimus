@@ -37,5 +37,4 @@ ex |> add_counties(state, zip, fips = TRUE, geo = TRUE)
 
 # Convert to an `sf` object
 ex |> add_counties(state, zip, fips = TRUE, geo = TRUE, sf = TRUE)
-
 }

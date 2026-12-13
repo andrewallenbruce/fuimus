@@ -4,7 +4,7 @@
 \alias{expand_date_range}
 \title{Expand date range to include all dates}
 \usage{
-expand_date_range(x, name)
+expand_date_range(x, name = "date")
 }
 \arguments{
 \item{x}{\verb{<date>} vector of dates}
@@ -18,11 +18,13 @@ expand_date_range(x, name)
 Expand date range to include all dates
 }
 \examples{
-expand_date_range(
-   seq.Date(
-   from = as.Date("2020-01-01"),
-   to = as.Date("2020-01-01") + 2057,
-   by = 1),
-   "date"
+x = data.frame(
+  date = seq.Date(
+    from = Sys.Date(),
+    to = Sys.Date() + 257,
+    by = 5L
+  )
 )
+
+expand_date_range(x)
 }

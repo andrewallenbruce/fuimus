@@ -16,12 +16,12 @@ glue_chr(...)
 Coerce glue() output to character
 }
 \seealso{
-Other tidyverse: 
-\code{\link{columns_to_character}()},
-\code{\link{gchop}()},
-\code{\link{glue_data_chr}()},
-\code{\link{named_group_split}()},
-\code{\link{search_for}()}
+Other tidyverse:
+\code{\link[=columns_to_character]{columns_to_character()}},
+\code{\link[=gchop]{gchop()}},
+\code{\link[=glue_data_chr]{glue_data_chr()}},
+\code{\link[=named_group_split]{named_group_split()}},
+\code{\link[=search_for]{search_for()}}
 }
 \concept{tidyverse}
 \keyword{helpers}

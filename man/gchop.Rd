@@ -26,12 +26,12 @@ gchop(v, g)
 
 }
 \seealso{
-Other tidyverse: 
-\code{\link{columns_to_character}()},
-\code{\link{glue_chr}()},
-\code{\link{glue_data_chr}()},
-\code{\link{named_group_split}()},
-\code{\link{search_for}()}
+Other tidyverse:
+\code{\link[=columns_to_character]{columns_to_character()}},
+\code{\link[=glue_chr]{glue_chr()}},
+\code{\link[=glue_data_chr]{glue_data_chr()}},
+\code{\link[=named_group_split]{named_group_split()}},
+\code{\link[=search_for]{search_for()}}
 }
 \concept{tidyverse}
 \keyword{helpers}

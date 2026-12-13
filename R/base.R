@@ -1,9 +1,7 @@
-#' Create Integer Sequence Beginning at 1
+#' Create Integer Sequence
 #'
 #' @param n `<integer>` Ending number of sequence
-#'
 #' @returns `<integer>` vector of numbers from 1 to `n`
-#'
 #' @examples
 #' colon(50)
 #'
@@ -14,20 +12,16 @@
 #' colon(20.9)
 #'
 #' colon(20.1)
-#'
 #' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family base
-#'
 #' @export
 colon <- function(n) {
-
   if (!rlang::is_integerish(n, n = length(n))) {
     rlang::warn(
       message = "`n` has been coerced to `<integer>`.",
-      class = "non_int")
+      class = "non_int"
+    )
   }
   1:n
 }
@@ -75,10 +69,9 @@ colon <- function(n) {
 #'
 #' @export
 interpolate <- function(x, y, method = c("approx", "spline")) {
-
   method <- match.arg(method)
 
-  switch (
+  switch(
     method,
     approx = stats::approx(x, y, n = length(x))$y,
     spline = stats::spline(x, y, n = length(x))$y
@@ -146,7 +139,6 @@ delister <- function(x) {
 #'
 #' @export
 splitter <- function(x) {
-
   res <- strsplit(unlist(x, use.names = FALSE), "")
 
   if (length(res) == 1) {
@@ -171,31 +163,3 @@ splitter <- function(x) {
 #'
 #' @export
 `%nn%` <- \(x, y) if (not_null(x)) y else x
-
-#' Infix `!x %in% y`
-#'
-#' @param x,y vectors
-#'
-#' @examples
-#' "a" %nin% c("a", "b", "c")
-#'
-#' @returns `TRUE` if `x` is not in `y`, else `FALSE`
-#'
-#' @autoglobal
-#'
-#' @export
-`%nin%` <- \(x, y) match(x, table = y, nomatch = 0L) == 0L
-
-#' Infix `!x %in% y`
-#'
-#' @param x,y vectors
-#'
-#' @examples
-#' NULL %or% 2474701
-#'
-#' @returns `y` if `x` is length 0, else `x`
-#'
-#' @autoglobal
-#'
-#' @export
-`%or%` <- \(x, y) if (length(x) == 0L) y else x

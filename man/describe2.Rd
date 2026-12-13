@@ -21,5 +21,4 @@ Describe 2
 describe2(mock_provider(2000:2020))
 
 describe2(mock_forager(200))
-
 }

@@ -1,40 +1,34 @@
 #' Describe 2
 #'
 #' @param df `<data.frame>` desc
-#'
 #' @param ... `<dots>` tidyselect columns
-#'
 #' @returns `<tibble>` of summary statistics
-#'
 #' @examples
 #' describe2(mock_provider(2000:2020))
 #'
 #' describe2(mock_forager(200))
-#'
 #' @autoglobal
-#'
 #' @export
 describe2 <- function(df, ...) {
-
   get_type <- \(x) {
-    cheapr::enframe_(
-      purrr::map_vec(x, function(x)
-          glue_chr("<{pillar::type_sum(x)}>")),
-      name = "column",
-      value = "type")
+    purrr::map(x, \(x) glue_chr("<{pillar::type_sum(x)}>")) |>
+      collapse::unlist2d(idcols = "column")
   }
 
   fiqr <- \(x) diff(collapse::.quantile(as.numeric(x), c(0.25, 0.75)))
 
-  if (nargs() > 1) df <- dplyr::select(df, ...)
+  if (nargs() > 1) {
+    df <- dplyr::select(df, ...)
+  }
 
   dates <- dplyr::select(df, dplyr::where(\(x) inherits(x, "Date")))
-  df    <- dplyr::select(df, dplyr::where(\(x) !inherits(x, "Date")))
+  df <- dplyr::select(df, dplyr::where(\(x) !inherits(x, "Date")))
 
   sums <- df |>
     dplyr::mutate(
       dplyr::across(dplyr::where(is.character), stringr::str_length),
-      dplyr::across(dplyr::where(\(x) is.factor(x) | is.logical(x)), as.numeric)) |>
+      dplyr::across(dplyr::where(\(x) is.factor(x) | is.logical(x)), as.numeric)
+    ) |>
     tidyr::pivot_longer(dplyr::everything(), names_to = "column") |>
     dplyr::mutate(n = 1 - cheapr::is_na(value)) |>
     dplyr::reframe(
@@ -47,18 +41,21 @@ describe2 <- function(df, ...) {
       sd = collapse::fsd(value),
       mad = mad(value, na.rm = TRUE),
       distribution = histo(value),
-      .by = column) |>
-    dplyr::left_join(get_type(df), by = dplyr::join_by(column))
+      .by = column
+    ) |>
+    dplyr::left_join(get_type(df), by = dplyr::join_by(column)) |>
+    dplyr::rename(type = V1)
 
-  topn <- \(x, limit = 10) {
+  topn <- \(x, limit = 5L) {
     dplyr::tibble(
       column = names(x),
       uniq = collapse::fnunique(collapse::na_rm(x)),
       top = collapse::fcount(collapse::na_rm(x), name = "n") |>
         dplyr::arrange(dplyr::desc(n)) |>
-        dplyr::slice(seq(1, limit)) |>
+        dplyr::slice(seq(1L, limit)) |>
         dplyr::pull(x) |>
-        stringr::str_flatten_comma())
+        stringr::str_flatten_comma()
+    )
   }
 
   tops <- purrr::map(df, topn) |>
@@ -67,7 +64,21 @@ describe2 <- function(df, ...) {
 
   dplyr::left_join(sums, tops, by = dplyr::join_by(column)) |>
     dplyr::arrange(dplyr::desc(type)) |>
-    dplyr::select(column, type, n, min, mean, med, max, iqr, sd, mad, distribution, uniq, top)
+    dplyr::select(
+      column,
+      type,
+      n,
+      min,
+      mean,
+      med,
+      max,
+      iqr,
+      sd,
+      mad,
+      distribution,
+      uniq,
+      top
+    )
 }
 
 #' Describe a dataset
@@ -89,8 +100,9 @@ describe2 <- function(df, ...) {
 #'
 #' @export
 describe <- function(df, ...) {
-
-  if (nargs() > 1) df <- dplyr::select(df, ...)
+  if (nargs() > 1) {
+    df <- dplyr::select(df, ...)
+  }
 
   df_sums <- df |>
     dplyr::mutate_if(is.character, stringr::str_length) |>
@@ -99,7 +111,7 @@ describe <- function(df, ...) {
     tidyr::pivot_longer(
       cols = dplyr::everything(),
       names_to = "variable"
-      ) |>
+    ) |>
     dplyr::mutate(n = 1 - is.na(value)) |>
     dplyr::reframe(
       n = as.integer(sum(n, na.rm = TRUE)),
@@ -110,7 +122,7 @@ describe <- function(df, ...) {
       mad = mad(value, na.rm = TRUE),
       range = glue_chr(
         "[{roundup(min(value, na.rm = TRUE))} - {roundup(max(value, na.rm = TRUE))}]"
-        ),
+      ),
       histogram = histo(value),
       .by = variable
     )
@@ -119,7 +131,8 @@ describe <- function(df, ...) {
     dplyr::tibble(
       variable = names(x),
       type = stringr::str_c("<", pillar::type_sum(x), ">") |>
-        forcats::as_factor())
+        forcats::as_factor()
+    )
   }
 
   df_types <- purrr::map(df, get_type) |>
@@ -133,7 +146,8 @@ describe <- function(df, ...) {
         dplyr::arrange(dplyr::desc(n)) |>
         dplyr::slice(1:limit) |>
         dplyr::pull(x) |>
-        stringr::str_flatten_comma())
+        stringr::str_flatten_comma()
+    )
   }
 
   df_unique <- purrr::map(df, get_unique) |>
@@ -144,18 +158,20 @@ describe <- function(df, ...) {
   dplyr::left_join(df_types, df_sums, by = joinby) |>
     dplyr::left_join(df_unique, by = joinby) |>
     dplyr::arrange(dplyr::desc(type)) |>
-    dplyr::select(variable,
-                  type,
-                  range,
-                  histogram,
-                  mean,
-                  sd,
-                  iqr,
-                  med,
-                  mad,
-                  n,
-                  nuniq,
-                  top_n)
+    dplyr::select(
+      variable,
+      type,
+      range,
+      histogram,
+      mean,
+      sd,
+      iqr,
+      med,
+      mad,
+      n,
+      nuniq,
+      top_n
+    )
 }
 
 #' Inline histogram
@@ -181,7 +197,6 @@ describe <- function(df, ...) {
 #'
 #' @export
 histo <- function(x, width = 10) {
-
   sparks <- c("\u2581", "\u2582", "\u2583", "\u2585", "\u2587")
 
   bins <- graphics::hist(x, breaks = width, plot = FALSE)
@@ -223,19 +238,23 @@ histo <- function(x, width = 10) {
 #' @autoglobal
 #'
 #' @export
-describe_unique <- function(df,
-                            ...,
-                            .rename_first = "value",
-                            .set_names = NULL,
-                            .names_to = "variable") {
-
+describe_unique <- function(
+  df,
+  ...,
+  .rename_first = "value",
+  .set_names = NULL,
+  .names_to = "variable"
+) {
   rlang::check_dots_unnamed()
 
   df <- dplyr::select(df, ...)
 
   .set_names <- if (null(.set_names)) names(df) else .set_names
 
-  df <- dplyr::mutate(df, dplyr::across(!dplyr::where(is.character), as.character))
+  df <- dplyr::mutate(
+    df,
+    dplyr::across(!dplyr::where(is.character), as.character)
+  )
 
   df <- columns_to_character(df) |>
     names() |>
@@ -243,11 +262,8 @@ describe_unique <- function(df,
     purrr::set_names(nm = .set_names)
 
   first_column_rename <- \(x, first = .rename_first) {
-
     for (i in 1:length(x)) {
-
       colnames(x[[i]])[1] <- first
-
     }
     x
   }

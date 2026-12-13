@@ -1,27 +1,3 @@
-#' Timestamp
-#'
-#' @param time Sys.time() or a date-time object
-#'
-#' @returns A list()
-#'
-#' @examples
-#' timestamp()
-#'
-#' date()
-#'
-#' ttimestamp()
-#'
-#' @autoglobal
-#'
-#' @export
-ttimestamp <- function(time = Sys.time()) {
-  attr(time, "tzone") <- "EST"
-
-  list(
-    strftime(time, "%Y-%m-%d %H:%M:%S"),
-    strftime(time, "%a %b %e %H:%M:%S %Y"))
-}
-
 #' Calculate Number of Days Between Two Dates
 #'
 #' @note This calculation includes the end date in the sum (see example)
@@ -70,11 +46,7 @@ ttimestamp <- function(time = Sys.time()) {
 #' @autoglobal
 #'
 #' @export
-age_days <- function(df,
-                     start,
-                     end,
-                     colname = "age") {
-
+age_days <- function(df, start, end, colname = "age") {
   stopifnot(inherits(df, "data.frame"))
 
   df |>
@@ -91,10 +63,12 @@ age_days <- function(df,
       )
     ) |>
     dplyr::mutate(
-      "{colname}" := ((
-        as.numeric(
-          lubridate::days(end) - lubridate::days(start), "hours") / 24) + 1
-      )
+      "{colname}" := ((as.numeric(
+        lubridate::days(end) - lubridate::days(start),
+        "hours"
+      ) /
+        24) +
+        1)
     ) |>
     dplyr::select(
       !c(
@@ -128,16 +102,14 @@ age_days <- function(df,
 #'               end    = signed,
 #'               lag)
 #'
-count_days <- function(df,
-                       start,
-                       end,
-                       name) {
+count_days <- function(df, start, end, name) {
   df |>
     dplyr::mutate(
       {{ name }} := clock::date_count_between(
         {{ start }},
         {{ end }},
-        "day"),
+        "day"
+      ),
       .after = {{ end }}
     )
 }
@@ -151,23 +123,24 @@ count_days <- function(df,
 #' @returns `<tbl>` with expanded date range
 #'
 #' @examples
-#' expand_date_range(
-#'    seq.Date(
-#'    from = as.Date("2020-01-01"),
-#'    to = as.Date("2020-01-01") + 2057,
-#'    by = 1),
-#'    "date"
-#')
+#' x = data.frame(
+#'   date = seq.Date(
+#'     from = Sys.Date(),
+#'     to = Sys.Date() + 257,
+#'     by = 5L
+#'   )
+#' )
+#'
+#' expand_date_range(x)
 #' @autoglobal
 #'
 #' @export
-expand_date_range <- function(x, name) {
+expand_date_range <- function(x, name = "date") {
+  x <- collapse::funique(collapse::na_rm(x)) |>
+    timeplyr::time_complete(time_by = "days")
 
-  collapse::funique(collapse::na_rm(x)) |>
-    timeplyr::time_complete(time_by = "days") |>
-    timeplyr::calendar(name = name) |>
+  timeplyr::calendar(x$date, name = name) |>
     collapse::get_vars("^[^iso|epi]", regex = TRUE)
-
 }
 
 #' Calculate the number of years between two dates rounded down to the nearest
@@ -197,7 +170,9 @@ years_floor <- function(from, to) {
         units = "weeks",
         tz = "UTC"
       )
-    ) / 52.17857)
+    ) /
+      52.17857
+  )
 }
 
 #' Calculate the number of years between two dates
@@ -220,7 +195,6 @@ years_floor <- function(from, to) {
 #'
 #' @export
 years_df <- function(df, from, to) {
-
   df |>
     dplyr::mutate(
       years_passed = round(
@@ -229,8 +203,14 @@ years_df <- function(df, from, to) {
             {{ to }},
             {{ from }},
             units = "weeks",
-            tz = "UTC")) / 52.17857, 2),
-      .after = {{ to }})
+            tz = "UTC"
+          )
+        ) /
+          52.17857,
+        2
+      ),
+      .after = {{ to }}
+    )
 }
 
 #' Calculate the number of years between two dates
@@ -250,14 +230,18 @@ years_df <- function(df, from, to) {
 #'
 #' @export
 years_vec <- function(from, to) {
-
   round(
     as.double(
       difftime(
         {{ to }},
         {{ from }},
         units = "weeks",
-        tz = "UTC")) / 52.17857, 2)
+        tz = "UTC"
+      )
+    ) /
+      52.17857,
+    2
+  )
 }
 
 #' Calculate the duration between two dates
@@ -277,15 +261,14 @@ years_vec <- function(from, to) {
 #'
 #' @export
 duration_vec <- function(from, to) {
-
   lubridate::as.duration(
     difftime(
       to,
       from,
       units = "auto",
       tz = "UTC"
-      )
     )
+  )
 }
 
 #' Create interval, period and time length columns from a start and end date
@@ -306,12 +289,13 @@ duration_vec <- function(from, to) {
 #'
 #' @export
 make_interval <- function(df, start, end = lubridate::today()) {
-
   df |>
     dplyr::mutate(
       interval = lubridate::interval(
         lubridate::ymd({{ start }}),
-        lubridate::ymd({{ end }})),
+        lubridate::ymd({{ end }})
+      ),
       period = lubridate::as.period(interval),
-      timelength_days = lubridate::time_length(interval, unit = "days"))
+      timelength_days = lubridate::time_length(interval, unit = "days")
+    )
 }

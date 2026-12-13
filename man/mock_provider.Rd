@@ -23,8 +23,8 @@ mock_provider(c(2020, 2021, 2023))
 
 }
 \seealso{
-Other mock: 
-\code{\link{mock_forager}()},
-\code{\link{random_npi_generator}()}
+Other mock:
+\code{\link[=mock_forager]{mock_forager()}},
+\code{\link[=random_npi_generator]{random_npi_generator()}}
 }
 \concept{mock}
