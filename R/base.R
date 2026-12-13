@@ -32,11 +32,8 @@ colon <- function(n) {
 #'
 #' @param x,y `<numeric>` vectors giving the coordinates of the points to be
 #'   interpolated
-#'
 #' @param method `<character>` interpolation method, default is `"approx"`
-#'
 #' @returns `<numeric>` vector of interpolated values
-#'
 #' @examples
 #' interpolate(1:5, c(10, NA, NA, NA, 100), "spline")
 #'
@@ -62,11 +59,8 @@ colon <- function(n) {
 #'      ~ interpolate(seq, .x)))
 #'
 #' @autoglobal
-#'
 #' @keywords maths
-#'
 #' @family base
-#'
 #' @export
 interpolate <- function(x, y, method = c("approx", "spline")) {
   method <- match.arg(method)

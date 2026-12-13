@@ -4,37 +4,43 @@
 \alias{add_counties}
 \title{Add county, FIPS, and geometry to data frame with zip codes}
 \usage{
-add_counties(df, state, zip, fips = FALSE, geo = FALSE, sf = FALSE)
+add_counties(
+  x,
+  col_state = "state",
+  col_zip = "zip",
+  fips = FALSE,
+  geo = FALSE,
+  sf = FALSE
+)
 }
 \arguments{
-\item{df}{data frame}
+\item{x}{\verb{<data.frame>} with at least two columns: state abbreviations & zip codes}
 
-\item{state}{bare column name column containing state abbreviations}
+\item{col_state}{\verb{<character>} name of column containing state abbreviations}
 
-\item{zip}{bare column name containing zip codes}
+\item{col_zip}{\verb{<character>} name of column containing zip codes}
 
-\item{fips}{add county FIPS code column, default is \code{FALSE}}
+\item{fips}{\verb{<logical>} add county FIPS code column, default is \code{FALSE}}
 
-\item{geo}{add county geometry column, default is \code{FALSE}}
+\item{geo}{\verb{<logical>} add county geometry column, default is \code{FALSE}}
 
-\item{sf}{convert to an \code{sf} object, default is \code{FALSE}}
+\item{sf}{\verb{<logical>} convert to an \code{sf} object, default is \code{FALSE}}
 }
 \description{
 Add county, FIPS, and geometry to data frame with zip codes
 }
 \examples{
-(ex <- dplyr::tibble(state = "GA", zip = "31605"))
+(x <- dplyr::tibble(state = "GA", zip = "31605"))
 
 # Add county and latitude/longitude
-ex |> add_counties(state, zip)
+x |> add_counties("state", "zip")
 
 # Add county FIPS
-ex |> add_counties(state, zip, fips = TRUE)
+x |> add_counties("state", "zip", fips = TRUE)
 
-# Add county `geometry` column,
-# based on county FIPS column
-ex |> add_counties(state, zip, fips = TRUE, geo = TRUE)
+# Add county `geometry` column
+x |> add_counties("state", "zip", fips = TRUE, geo = TRUE)
 
 # Convert to an `sf` object
-ex |> add_counties(state, zip, fips = TRUE, geo = TRUE, sf = TRUE)
+x |> add_counties("state", "zip", fips = TRUE, geo = TRUE, sf = TRUE)
 }

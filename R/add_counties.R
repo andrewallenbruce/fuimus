@@ -1,120 +1,82 @@
 #' Add county, FIPS, and geometry to data frame with zip codes
 #'
-#' @param df data frame
-#' @param state bare column name column containing state abbreviations
-#' @param zip bare column name containing zip codes
-#' @param fips add county FIPS code column, default is `FALSE`
-#' @param geo add county geometry column, default is `FALSE`
-#' @param sf convert to an `sf` object, default is `FALSE`
+#' @param x `<data.frame>` with at least two columns: state abbreviations & zip codes
+#' @param col_state `<character>` name of column containing state abbreviations
+#' @param col_zip `<character>` name of column containing zip codes
+#' @param fips `<logical>` add county FIPS code column, default is `FALSE`
+#' @param geo `<logical>` add county geometry column, default is `FALSE`
+#' @param sf `<logical>` convert to an `sf` object, default is `FALSE`
 #' @examples
-#' (ex <- dplyr::tibble(state = "GA", zip = "31605"))
+#' (x <- dplyr::tibble(state = "GA", zip = "31605"))
 #'
 #' # Add county and latitude/longitude
-#' ex |> add_counties(state, zip)
+#' x |> add_counties("state", "zip")
 #'
 #' # Add county FIPS
-#' ex |> add_counties(state, zip, fips = TRUE)
+#' x |> add_counties("state", "zip", fips = TRUE)
 #'
-#' # Add county `geometry` column,
-#' # based on county FIPS column
-#' ex |> add_counties(state, zip, fips = TRUE, geo = TRUE)
+#' # Add county `geometry` column
+#' x |> add_counties("state", "zip", fips = TRUE, geo = TRUE)
 #'
 #' # Convert to an `sf` object
-#' ex |> add_counties(state, zip, fips = TRUE, geo = TRUE, sf = TRUE)
-#' @autoglobal
+#' x |> add_counties("state", "zip", fips = TRUE, geo = TRUE, sf = TRUE)
 #' @export
 add_counties <- function(
-  df,
-  state,
-  zip,
+  x,
+  col_state = "state",
+  col_zip = "zip",
   fips = FALSE,
   geo = FALSE,
   sf = FALSE
 ) {
-  by <- dplyr::join_by(
-    {{ zip }} == zip,
-    {{ state }} == state
-  )
+  collapse::gv(x, col_zip) <- zipcodeR::normalize_zip(x[[col_zip]])
 
-  df <- dplyr::mutate(
-    df,
-    "{{ zip }}" := zipcodeR::normalize_zip({{ zip }})
-  )
-
-  zdb <- dplyr::tibble(
-    zip = zipcodeR::zip_code_db$zipcode,
-    county = gsub(
-      " County",
-      "",
-      zipcodeR::zip_code_db$county,
-      fixed = TRUE
+  x <- collapse::join(
+    x,
+    cheapr::fast_df(
+      .args = list(
+        zip = zipcodeR::zip_code_db[["zipcode"]],
+        county = gsub(
+          " County",
+          "",
+          zipcodeR::zip_code_db[["county"]],
+          fixed = TRUE
+        ),
+        state = zipcodeR::zip_code_db[["state"]],
+        lat = zipcodeR::zip_code_db[["lat"]],
+        lng = zipcodeR::zip_code_db[["lng"]]
+      )
     ),
-    state = zipcodeR::zip_code_db$state,
-    lat = zipcodeR::zip_code_db$lat,
-    lng = zipcodeR::zip_code_db$lng
+    on = rlang::set_names(c("state", "zip"), c(col_state, col_zip)),
+    verbose = 0L
   )
-
-  df <- dplyr::left_join(df, zdb, by)
 
   if (fips) {
-    pfips <- purrr::possibly(
-      fipio::coords_to_fips,
-      otherwise = NA_character_
+    x <- collapse::av(
+      x,
+      county_fips = purrr::map2_chr(x$lng, x$lat, maybe_fips)
     )
-
-    df <- dplyr::mutate(
-      df,
-      county_fips = purrr::map2(
-        df$lng,
-        df$lat,
-        pfips
-      )
-    )
-
-    df[apply(
-      df,
-      2L,
-      function(x) {
-        lapply(
-          x,
-          length
-        ) ==
-          0L
-      }
-    )] <- NA
-
-    df <- tidyr::unnest(
-      df,
-      county_fips,
-      keep_empty = TRUE
-    )
-  }
-
-  if (geo) {
-    pgeo <- purrr::possibly(
-      fipio::fips_geometry,
-      otherwise = NA_character_
-    )
-
-    df <- dplyr::mutate(
-      df,
-      geometry = purrr::map(
-        df$county_fips,
-        pgeo
-      )
-    )
+    if (geo) {
+      x$geometry <- purrr::map_vec(x$county_fips, maybe_geo)
+    }
   }
 
   if (sf) {
-    df <- sf::st_as_sf(
-      df,
+    x <- sf::st_as_sf(
+      x,
       coords = c("lng", "lat"),
       crs = sf::st_crs(4326),
       na.fail = FALSE
     )
   }
-  return(df)
+  return(x)
 }
+
+#' @noRd
+maybe_fips <- purrr::possibly(fipio::coords_to_fips, NA_character_)
+
+#' @noRd
+maybe_geo <- purrr::possibly(fipio::fips_geometry, NA_character_)
 
 # dplyr::tibble(
 #   city = c('Mount Zion', 'Montezuma', 'Thomaston'),
