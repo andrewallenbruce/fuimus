@@ -61,9 +61,9 @@ ex |> add_counties(state, zip, fips = TRUE)
 # based on county FIPS column
 ex |> add_counties(state, zip, fips = TRUE, geo = TRUE)
 #> # A tibble: 1 × 7
-#>   state zip   county    lat   lng county_fips geometry         
-#>   <chr> <chr> <chr>   <dbl> <dbl> <chr>       <list>           
-#> 1 GA    31605 Lowndes  31.0 -83.2 13185       <MULTIPOLYGON...>
+#>   state zip   county    lat   lng county_fips geometry  
+#>   <chr> <chr> <chr>   <dbl> <dbl> <chr>       <list>    
+#> 1 GA    31605 Lowndes  31.0 -83.2 13185       <list [1]>
 
 # Convert to an `sf` object
 ex |> add_counties(state, zip, fips = TRUE, geo = TRUE, sf = TRUE)

@@ -43,37 +43,43 @@ a data frame with unique values
 ## Examples
 
 ``` r
+
 describe_unique(mock_forager(), class, payer)
 #> # A tibble: 7 × 3
 #>   variable value         n
 #>   <chr>    <chr>     <int>
-#> 1 class    Primary       5
-#> 2 class    Secondary     5
-#> 3 payer    Anthem        3
-#> 4 payer    Cigna         3
-#> 5 payer    Centene       2
-#> 6 payer    BCBS          1
-#> 7 payer    Medicaid      1
+#> 1 class    Secondary     7
+#> 2 class    Primary       3
+#> 3 payer    Humana        4
+#> 4 payer    Centene       2
+#> 5 payer    Cigna         2
+#> 6 payer    MAO           1
+#> 7 payer    Medicare      1
 
 describe_unique(
   mock_forager(50),
   names(mock_forager())[c(2:3, 6:9)]) |>
   dplyr::filter(n > 2) |>
   print(n = 30)
-#> # A tibble: 13 × 3
-#>    variable           value          n
-#>    <chr>              <chr>      <int>
-#>  1 payer              BCBS           9
-#>  2 payer              Anthem         8
-#>  3 payer              Medicaid       8
-#>  4 payer              Cigna          6
-#>  5 payer              Medicare       6
-#>  6 payer              Humana         5
-#>  7 payer              Centene        4
-#>  8 payer              UHC            4
-#>  9 class              Secondary     26
-#> 10 class              Primary       24
-#> 11 date_of_release    2025-01-26     3
-#> 12 date_of_acceptance 2025-08-30     3
-#> 13 date_of_acceptance 2025-10-27     3
+#> # A tibble: 18 × 3
+#>    variable             value          n
+#>    <chr>                <chr>      <int>
+#>  1 payer                Medicaid       8
+#>  2 payer                Centene        7
+#>  3 payer                Anthem         6
+#>  4 payer                BCBS           6
+#>  5 payer                Medicare       6
+#>  6 payer                Cigna          5
+#>  7 payer                UHC            5
+#>  8 payer                Humana         4
+#>  9 payer                MAO            3
+#> 10 class                Secondary     28
+#> 11 class                Primary       22
+#> 12 date_of_release      2026-04-22     3
+#> 13 date_of_release      2026-07-22     3
+#> 14 date_of_release      2026-07-24     3
+#> 15 date_of_submission   2026-07-25     3
+#> 16 date_of_acceptance   2026-07-27     3
+#> 17 date_of_acceptance   2026-12-29     3
+#> 18 date_of_adjudication 2026-08-27     3
 ```

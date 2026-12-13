@@ -16,6 +16,7 @@
 You can install **`fuimus`** from [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("andrewallenbruce/fuimus")
 ```

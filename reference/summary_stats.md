@@ -63,8 +63,8 @@ summary_stats(
 #> # A tibble: 3 × 8
 #>   provider charges_median charges_mean charges_sd payment_median payment_mean
 #>   <chr>             <dbl>        <dbl>      <dbl>          <dbl>        <dbl>
-#> 1 C                 1566         1502.       292.          1499         1497.
-#> 2 B                 1620.        1581.       281.          1463         1469.
-#> 3 A                 1550.        1537.       265.          1530.        1519.
+#> 1 C                 1488.        1480.       258.          1378.        1432.
+#> 2 B                 1555         1535.       303.          1556         1517.
+#> 3 A                 1645         1605.       256.          1574         1575.
 #> # ℹ 2 more variables: payment_sd <dbl>, n <int>
 ```

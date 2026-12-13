@@ -27,9 +27,9 @@ count_wide(df, rows, cols)
 ``` r
 mock_forager(10) |>
   count_wide(c(class), payer)
-#> # A tibble: 2 × 6
-#>   class      BCBS Centene Humana   MAO Medicaid
-#>   <ord>     <int>   <int>  <int> <int>    <int>
-#> 1 Primary       0       1      1     1        3
-#> 2 Secondary     1       2      1     0        0
+#> # A tibble: 2 × 7
+#>   class     Anthem  BCBS Centene Medicaid Medicare   UHC
+#>   <ord>      <int> <int>   <int>    <int>    <int> <int>
+#> 1 Primary        1     1       0        0        0     1
+#> 2 Secondary      0     1       1        1        1     3
 ```

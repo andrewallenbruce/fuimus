@@ -50,7 +50,7 @@
   collapses result
 
 - [`colon()`](https://andrewallenbruce.github.io/fuimus/reference/colon.md)
-  : Create Integer Sequence Beginning at 1
+  : Create Integer Sequence
 
 - [`color_text()`](https://andrewallenbruce.github.io/fuimus/reference/color_text.md)
   : Color text using HTML color styling
@@ -136,20 +136,10 @@
 - [`gluestick()`](https://andrewallenbruce.github.io/fuimus/reference/gluestick.md)
   : String interpolation
 
-- [`` `%nin%` ``](https://andrewallenbruce.github.io/fuimus/reference/grapes-nin-grapes.md)
-  :
-
-  Infix `!x %in% y`
-
 - [`` `%nn%` ``](https://andrewallenbruce.github.io/fuimus/reference/grapes-nn-grapes.md)
   :
 
   Infix `if (!is.null(x)) y else x`
-
-- [`` `%or%` ``](https://andrewallenbruce.github.io/fuimus/reference/grapes-or-grapes.md)
-  :
-
-  Infix `!x %in% y`
 
 - [`gt_marks()`](https://andrewallenbruce.github.io/fuimus/reference/gt_marks.md)
   : gt Marks
@@ -234,9 +224,6 @@
 
 - [`summary_stats()`](https://andrewallenbruce.github.io/fuimus/reference/summary_stats.md)
   : Summary statistics
-
-- [`ttimestamp()`](https://andrewallenbruce.github.io/fuimus/reference/ttimestamp.md)
-  : Timestamp
 
 - [`years_df()`](https://andrewallenbruce.github.io/fuimus/reference/years_df.md)
   : Calculate the number of years between two dates

@@ -1,6 +1,6 @@
-# Create Integer Sequence Beginning at 1
+# Create Integer Sequence
 
-Create Integer Sequence Beginning at 1
+Create Integer Sequence
 
 ## Usage
 

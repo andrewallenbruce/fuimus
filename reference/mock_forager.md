@@ -33,12 +33,12 @@ Other mock:
 ``` r
 mock_forager(rows = 5)
 #> # A tibble: 5 × 9
-#>   id    payer  class  balance date_of_service date_of_release date_of_submission
-#>   <chr> <fct>  <ord>    <dbl> <date>          <date>          <date>            
-#> 1 0001  Cigna  Secon…   163.  2025-01-11      2025-01-28      2025-01-29        
-#> 2 0002  MAO    Secon…    16.1 2025-07-11      2025-07-23      2025-07-24        
-#> 3 0003  Cigna  Secon…   191.  2025-09-11      2025-09-23      2025-09-25        
-#> 4 0004  Humana Secon…    91.9 2024-12-11      2024-12-14      2024-12-20        
-#> 5 0005  UHC    Prima…   102.  2025-05-11      2025-05-22      2025-05-24        
+#>   id    payer   class balance date_of_service date_of_release date_of_submission
+#>   <chr> <fct>   <ord>   <dbl> <date>          <date>          <date>            
+#> 1 0001  Cigna   Seco…   145.  2026-03-13      2026-03-24      2026-03-25        
+#> 2 0002  Medica… Seco…   330.  2026-04-13      2026-04-28      2026-05-01        
+#> 3 0003  UHC     Seco…    21.4 2026-10-13      2026-10-24      2026-10-25        
+#> 4 0004  BCBS    Prim…    33.4 2026-11-13      2026-11-19      2026-11-20        
+#> 5 0005  MAO     Seco…    55.0 2026-02-13      2026-02-21      2026-02-23        
 #> # ℹ 2 more variables: date_of_acceptance <date>, date_of_adjudication <date>
 ```

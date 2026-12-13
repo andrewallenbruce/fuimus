@@ -40,17 +40,15 @@ mock_forager(10) |>
   c(class),
   payer,
   sort = TRUE)
-#> # A tibble: 10 × 4
-#>    class     payer        n  prop
-#>    <ord>     <fct>    <int> <dbl>
-#>  1 Primary   BCBS         1   0.1
-#>  2 Primary   Centene      1   0.1
-#>  3 Primary   Cigna        1   0.1
-#>  4 Primary   Medicare     1   0.1
-#>  5 Secondary Anthem       1   0.1
-#>  6 Secondary Cigna        1   0.1
-#>  7 Secondary Humana       1   0.1
-#>  8 Secondary MAO          1   0.1
-#>  9 Secondary Medicaid     1   0.1
-#> 10 Secondary UHC          1   0.1
+#> # A tibble: 8 × 4
+#>   class     payer        n  prop
+#>   <ord>     <fct>    <int> <dbl>
+#> 1 Primary   Anthem       2   0.2
+#> 2 Secondary UHC          2   0.2
+#> 3 Primary   Centene      1   0.1
+#> 4 Primary   Medicaid     1   0.1
+#> 5 Primary   Medicare     1   0.1
+#> 6 Secondary Anthem       1   0.1
+#> 7 Secondary MAO          1   0.1
+#> 8 Secondary Medicaid     1   0.1
 ```

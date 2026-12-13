@@ -1,5 +1,19 @@
 # Changelog
 
+## fuimus 0.0.6.9001
+
+- tidying up
+- bumped dependencies, including R (4.3.0)
+- added `ccn` to
+  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
+
+## fuimus 0.0.6.9000
+
+- tidying up
+- bumped dependencies, including R (4.3.0)
+- added `ccn` to
+  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
+
 ## fuimus 0.0.6
 
 - bumped dependencies, including R (4.3.0)
