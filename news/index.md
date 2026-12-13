@@ -9,20 +9,6 @@
 - added `ccn` to
   [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
 
-## fuimus 0.0.6.9001
-
-- tidying up
-- bumped dependencies, including R (4.3.0)
-- added `ccn` to
-  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
-
-## fuimus 0.0.6.9000
-
-- tidying up
-- bumped dependencies, including R (4.3.0)
-- added `ccn` to
-  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
-
 ## fuimus 0.0.6
 
 - bumped dependencies, including R (4.3.0)
@@ -31,9 +17,12 @@
 
 ## fuimus 0.0.5.9009
 
-- added replace_fixed() to standalone-helpers
+- added
+  [`replace_fixed()`](https://andrewallenbruce.github.io/fuimus/reference/replace_fixed.md)
+  to standalone-helpers
 - updated personal package names
-- added call to fledge in git_commit()
+- added call to fledge in
+  [`git_commit()`](https://andrewallenbruce.github.io/fuimus/reference/git_commit.md)
 
 ## fuimus 0.0.5.9008
 
@@ -42,7 +31,8 @@
 
 ## fuimus 0.0.5.9007
 
-- added check_class
+- added
+  [`check_class()`](https://andrewallenbruce.github.io/fuimus/reference/check_class.md)
 
 ## fuimus 0.0.5.9006
 
@@ -68,14 +58,6 @@
 - added functions from forager package
 - added provider calculations
 - moved dar calculation to forager
-
-## fuimus 0.0.5
-
-## fuimus 0.0.4
-
-## fuimus 0.0.3
-
-## fuimus 0.0.2
 
 ## fuimus 0.0.1
 
