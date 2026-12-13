@@ -33,5 +33,4 @@ splitter(list(x = "XYZ"))
 
 # named list with multiple elements
 splitter(list(x = "YYY", xx = "ZZZ"))
-
 }

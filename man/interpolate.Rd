@@ -41,7 +41,6 @@ df |>
    dplyr::across(
     dplyr::starts_with("v"),
      ~ interpolate(seq, .x)))
-
 }
 \seealso{
 Other base:

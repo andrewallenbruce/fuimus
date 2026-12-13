@@ -17,5 +17,4 @@ Wrapper for \code{\link[=paste0]{paste0()}} that collapses result
 }
 \examples{
 collapser(c("X", "Y", "Z"))
-
 }

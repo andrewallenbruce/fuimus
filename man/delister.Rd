@@ -17,5 +17,4 @@ Wrapper for \code{\link[=unlist]{unlist()}}, with \code{use.names} set to \code{
 }
 \examples{
 delister(list(x = "XYZ"))
-
 }

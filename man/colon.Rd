@@ -17,13 +17,9 @@ Create Integer Sequence
 }
 \examples{
 colon(50)
-
 colon(-20)
-
 colon(0 + 150 - 145)
-
 colon(20.9)
-
 colon(20.1)
 }
 \seealso{

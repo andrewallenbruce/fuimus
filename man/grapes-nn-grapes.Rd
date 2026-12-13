@@ -17,7 +17,5 @@ Infix \code{if (!is.null(x)) y else x}
 }
 \examples{
 NULL \%nn\% 123456L
-
 "abc" \%nn\% 123456L
-
 }

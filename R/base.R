@@ -4,15 +4,10 @@
 #' @returns `<integer>` vector of numbers from 1 to `n`
 #' @examples
 #' colon(50)
-#'
 #' colon(-20)
-#'
 #' colon(0 + 150 - 145)
-#'
 #' colon(20.9)
-#'
 #' colon(20.1)
-#' @autoglobal
 #' @keywords helpers
 #' @family base
 #' @export
@@ -57,8 +52,6 @@ colon <- function(n) {
 #'    dplyr::across(
 #'     dplyr::starts_with("v"),
 #'      ~ interpolate(seq, .x)))
-#'
-#' @autoglobal
 #' @keywords maths
 #' @family base
 #' @export
@@ -75,14 +68,9 @@ interpolate <- function(x, y, method = c("approx", "spline")) {
 #' Wrapper for [paste0()] that collapses result
 #'
 #' @param x A split `<chr>` vector
-#'
 #' @returns A collapsed `<chr>` string
-#'
 #' @examples
 #' collapser(c("X", "Y", "Z"))
-#'
-#' @autoglobal
-#'
 #' @export
 collapser <- function(x) {
   paste0(x, collapse = "")
@@ -91,14 +79,9 @@ collapser <- function(x) {
 #' Wrapper for [unlist()], with `use.names` set to `FALSE`
 #'
 #' @param x A named `<list>`
-#'
 #' @returns An unnamed `<chr>` vector
-#'
 #' @examples
 #' delister(list(x = "XYZ"))
-#'
-#' @autoglobal
-#'
 #' @export
 delister <- function(x) {
   unlist(x, use.names = FALSE)
@@ -107,9 +90,7 @@ delister <- function(x) {
 #' Wrapper for [strsplit()] that unlists and unnames results
 #'
 #' @param x `<chr>` string or named `<list>` of `<chr>` strings
-#'
 #' @returns An unnamed `<list>` of split `<chr>` vectors
-#'
 #' @examples
 #' # unnamed vector
 #' splitter("XYZ")
@@ -128,9 +109,6 @@ delister <- function(x) {
 #'
 #' # named list with multiple elements
 #' splitter(list(x = "YYY", xx = "ZZZ"))
-#'
-#' @autoglobal
-#'
 #' @export
 splitter <- function(x) {
   res <- strsplit(unlist(x, use.names = FALSE), "")
@@ -143,17 +121,10 @@ splitter <- function(x) {
 }
 
 #' Infix `if (!is.null(x)) y else x`
-#'
 #' @param x,y vectors
-#'
 #' @examples
 #' NULL %nn% 123456L
-#'
 #' "abc" %nn% 123456L
-#'
 #' @returns `y` if `x` is not `NULL`, else `x`
-#'
-#' @autoglobal
-#'
 #' @export
-`%nn%` <- \(x, y) if (not_null(x)) y else x
+`%nn%` <- function(x, y) if (not_null(x)) y else x
