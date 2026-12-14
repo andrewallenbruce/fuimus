@@ -1,5 +1,10 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# fuimus 0.0.6.9003
+
+* fix: `gg_theme()` now uses `linewidth` arg instead of `size` (deprecated in ggplot2 3.4.0)
+
+
 # fuimus 0.0.6.9002
 
 * refactored `add_counties()`
