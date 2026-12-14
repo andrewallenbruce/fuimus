@@ -35,11 +35,7 @@ count_prop_multi(df, rows, cols, sort = FALSE, na.rm = FALSE)
 ## Examples
 
 ``` r
-mock_forager(10) |>
-  count_prop_multi(
-  c(class),
-  payer,
-  sort = TRUE)
+count_prop_multi(mock_forager(10), c(class), payer, sort = TRUE)
 #> # A tibble: 8 × 4
 #>   class     payer        n  prop
 #>   <ord>     <fct>    <int> <dbl>

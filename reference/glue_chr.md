@@ -1,6 +1,6 @@
-# Coerce glue() output to character
+# Coerce glue output to character
 
-Coerce glue() output to character
+Coerce glue output to character
 
 ## Usage
 
@@ -12,7 +12,7 @@ glue_chr(...)
 
 - ...:
 
-  dots to pass to glue function
+  dots to pass to glue::glue()
 
 ## Value
 

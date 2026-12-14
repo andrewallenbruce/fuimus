@@ -5,7 +5,7 @@ Search a data frame column by string
 ## Usage
 
 ``` r
-search_for(data, column, search, ignore = TRUE, ...)
+search_for(data, column, search, ignore = TRUE)
 ```
 
 ## Arguments
@@ -25,10 +25,6 @@ search_for(data, column, search, ignore = TRUE, ...)
 - ignore:
 
   `<lgl>` ignore case, default is `TRUE`
-
-- ...:
-
-  additional arguments
 
 ## Value
 
@@ -60,7 +56,6 @@ Other tidyverse:
 #>  8     8 h    
 #>  9     9 i    
 #> 10    10 j    
-
 search_for(data = x, column = "z", search = "[a|j]")
 #> # A tibble: 2 × 2
 #>       y z    

@@ -31,8 +31,7 @@ count_prop(df, var, sort = FALSE, na.rm = FALSE)
 ## Examples
 
 ``` r
-mock_forager() |>
-  count_prop(payer, sort = TRUE)
+count_prop(mock_forager(), payer, sort = TRUE)
 #> # A tibble: 8 × 3
 #>   payer        n  prop
 #>   <fct>    <int> <dbl>

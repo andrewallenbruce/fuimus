@@ -1,5 +1,12 @@
 # Changelog
 
+## fuimus 0.0.6.9003
+
+- fix:
+  [`gg_theme()`](https://andrewallenbruce.github.io/fuimus/reference/gg_theme.md)
+  now uses `linewidth` arg instead of `size` (deprecated in ggplot2
+  3.4.0)
+
 ## fuimus 0.0.6.9002
 
 - refactored

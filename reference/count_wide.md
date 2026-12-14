@@ -25,8 +25,7 @@ count_wide(df, rows, cols)
 ## Examples
 
 ``` r
-mock_forager(10) |>
-  count_wide(c(class), payer)
+count_wide(mock_forager(10), c(class), payer)
 #> # A tibble: 2 × 7
 #>   class     Anthem  BCBS Centene Medicaid Medicare   UHC
 #>   <ord>      <int> <int>   <int>    <int>    <int> <int>

@@ -128,10 +128,10 @@
   : ggplot2 theme
 
 - [`glue_chr()`](https://andrewallenbruce.github.io/fuimus/reference/glue_chr.md)
-  : Coerce glue() output to character
+  : Coerce glue output to character
 
 - [`glue_data_chr()`](https://andrewallenbruce.github.io/fuimus/reference/glue_data_chr.md)
-  : Coerce glue_data() output to character
+  : Coerce glue_data output to character
 
 - [`gluestick()`](https://andrewallenbruce.github.io/fuimus/reference/gluestick.md)
   : String interpolation

@@ -1,18 +1,18 @@
-# Coerce glue_data() output to character
+# Coerce glue_data output to character
 
-Coerce glue_data() output to character
+Coerce glue_data output to character
 
 ## Usage
 
 ``` r
-glue_data_chr(.x, ...)
+glue_data_chr(x, ...)
 ```
 
 ## Arguments
 
-- .x:
+- x:
 
-  `<vec>` vector to pass to glue_data()
+  `<vec>` vector to pass to glue::glue_data()
 
 - ...:
 

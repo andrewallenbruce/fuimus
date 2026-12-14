@@ -61,10 +61,5 @@ df
 
 fancy_ts(df, value, dist_name) +
 gg_theme()
-#> Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
-#> ℹ Please use the `linewidth` argument instead.
-#> ℹ The deprecated feature was likely used in the fuimus package.
-#>   Please report the issue at
-#>   <https://github.com/andrewallenbruce/fuimus/issues>.
 
 ```
