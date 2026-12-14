@@ -4,7 +4,7 @@
 \alias{search_for}
 \title{Search a data frame column by string}
 \usage{
-search_for(data, column, search, ignore = TRUE, ...)
+search_for(data, column, search, ignore = TRUE)
 }
 \arguments{
 \item{data}{\verb{<data.frame>} or \verb{<tibble>}}
@@ -14,8 +14,6 @@ search_for(data, column, search, ignore = TRUE, ...)
 \item{search}{\verb{<chr>} string to search for, can be a regex}
 
 \item{ignore}{\verb{<lgl>} ignore case, default is \code{TRUE}}
-
-\item{...}{additional arguments}
 }
 \value{
 \verb{<data.frame>} or \verb{<tibble>}
@@ -25,9 +23,7 @@ Search a data frame column by string
 }
 \examples{
 (x <- dplyr::tibble(y = 1:10, z = letters[1:10]))
-
 search_for(data = x, column = "z", search = "[a|j]")
-
 }
 \seealso{
 Other tidyverse:

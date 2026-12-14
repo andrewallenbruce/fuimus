@@ -17,7 +17,5 @@ Pivot data frame to long format for easy printing
 }
 \examples{
 (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-
 display_long(x)
-
 }

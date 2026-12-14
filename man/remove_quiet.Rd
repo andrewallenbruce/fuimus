@@ -19,6 +19,5 @@ dplyr::tibble(
   x = c(1, 2, NA),
   y = c(NA, NA, NA)) |>
   remove_quiet()
-
 }
 \keyword{helpers}

@@ -17,9 +17,7 @@ Coerce all columns to type character
 }
 \examples{
 (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-
 columns_to_character(x)
-
 }
 \seealso{
 Other tidyverse:

@@ -15,7 +15,6 @@
 #'
 #' @autoglobal
 gt_marks <- function(gt_tbl, cols) {
-
   gt_tbl |>
     gt::text_case_when(
       x == TRUE ~ gt::html(
@@ -34,7 +33,9 @@ gt_marks <- function(gt_tbl, cols) {
       ),
       .default = NA,
       .locations = gt::cells_body(
-        columns = {{ cols }}))
+        columns = {{ cols }}
+      )
+    )
 }
 
 #' Color text using HTML color styling
@@ -54,7 +55,6 @@ gt_marks <- function(gt_tbl, cols) {
 #'
 #' @export
 color_text <- function(text, hex_code) {
-
   paste0(
     "<span style='color:",
     hex_code,
@@ -62,7 +62,6 @@ color_text <- function(text, hex_code) {
     text,
     "</span>"
   )
-
 }
 
 #' Sorted Bar Chart
@@ -82,14 +81,14 @@ color_text <- function(text, hex_code) {
 #'
 #' @export
 sorted_bars <- function(df, var) {
-
   df |>
     dplyr::mutate(
       {{ var }} := forcats::fct_rev(
         forcats::fct_infreq(
-          {{ var }})
+          {{ var }}
+        )
       )
-    )  |>
+    ) |>
     ggplot2::ggplot(
       ggplot2::aes(
         y = {{ var }}
@@ -115,9 +114,7 @@ sorted_bars <- function(df, var) {
 #' @autoglobal
 #'
 #' @export
-histogram <- function(df,
-                      var,
-                      binwidth) {
+histogram <- function(df, var, binwidth) {
   label <- rlang::englue("A histogram of {{var}} with binwidth {binwidth}")
 
   df |>
@@ -154,11 +151,7 @@ histogram <- function(df,
 #' @autoglobal
 #'
 #' @export
-density <- function(df,
-                    var,
-                    color,
-                    facets,
-                    binwidth = 0.1) {
+density <- function(df, var, color, facets, binwidth = 0.1) {
   df |>
     ggplot2::ggplot(
       ggplot2::aes(
@@ -210,22 +203,21 @@ density <- function(df,
 #'
 #' @autoglobal
 fancy_ts <- function(df, val, group) {
-
   labs <- df |>
     dplyr::group_by({{ group }}) |>
     dplyr::summarize(breaks = max({{ val }}))
 
   df |>
     ggplot2::ggplot(
-      ggplot2::aes(date, {{ val }},
-                   group = {{ group }},
-                   color = {{ group }})) +
+      ggplot2::aes(date, {{ val }}, group = {{ group }}, color = {{ group }})
+    ) +
     ggplot2::geom_path() +
     ggplot2::scale_y_continuous(
       breaks = labs$breaks,
       labels = scales::label_comma(),
       minor_breaks = NULL,
-      guide = ggplot2::guide_axis(position = "right"))
+      guide = ggplot2::guide_axis(position = "right")
+    )
 }
 
 #' ggplot2 theme
@@ -241,7 +233,6 @@ fancy_ts <- function(df, val, group) {
 #'
 #' @export
 gg_theme <- function() {
-
   ggplot2::theme_minimal(
     # base_family = "Roboto Condensed"
   ) +
@@ -263,11 +254,11 @@ gg_theme <- function() {
         face = "italic"
       ),
       panel.grid.major = ggplot2::element_line(
-        size = ggplot2::rel(.1),
+        linewidth = ggplot2::rel(.1),
         color = "#000000"
       ),
       panel.grid.minor = ggplot2::element_line(
-        size = ggplot2::rel(.05),
+        linewidth = ggplot2::rel(.05),
         color = "#000000"
       ),
       legend.position = "none"

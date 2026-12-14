@@ -2,12 +2,12 @@
 % Please edit documentation in R/tidyverse.R
 \name{glue_data_chr}
 \alias{glue_data_chr}
-\title{Coerce glue_data() output to character}
+\title{Coerce glue_data output to character}
 \usage{
-glue_data_chr(.x, ...)
+glue_data_chr(x, ...)
 }
 \arguments{
-\item{.x}{\verb{<vec>} vector to pass to glue_data()}
+\item{x}{\verb{<vec>} vector to pass to glue::glue_data()}
 
 \item{...}{dots to pass to glue function}
 }
@@ -15,7 +15,7 @@ glue_data_chr(.x, ...)
 \verb{<chr>} vector
 }
 \description{
-Coerce glue_data() output to character
+Coerce glue_data output to character
 }
 \seealso{
 Other tidyverse:

@@ -19,11 +19,8 @@ Chop Vector by Group
 }
 \examples{
 (v <- c("222", "280", "3020", "8690", "G0294", "G8126"))
-
 (g <- sample(1:2, size = length(v), replace = TRUE))
-
 gchop(v, g)
-
 }
 \seealso{
 Other tidyverse:

@@ -34,7 +34,6 @@ from the unique combinations of the grouping variables.
     "Deactivated.xlsx")))
 
 named_group_split(x, zip)
-
 }
 \seealso{
 Other tidyverse:

@@ -1,77 +1,56 @@
 #' Chop Vector by Group
 #'
 #' @param v `<character>` vector
-#'
 #' @param g `<integer>` group
-#'
 #' @returns `<list>`
-#'
 #' @examples
 #' (v <- c("222", "280", "3020", "8690", "G0294", "G8126"))
-#'
 #' (g <- sample(1:2, size = length(v), replace = TRUE))
-#'
 #' gchop(v, g)
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family tidyverse
-#'
 #' @export
-gchop <- \(v, g) { vctrs::vec_chop(x = v, sizes = vctrs::vec_run_sizes(g)) }
+gchop <- function(v, g) {
+  vctrs::vec_chop(x = v, sizes = vctrs::vec_run_sizes(g))
+}
 
 #' Remove empty rows and columns
 #'
 #' @param df data frame
-#'
 #' @param ... additional arguments to pass to `janitor::remove_empty()`
-#'
 #' @examples
 #' dplyr::tibble(
 #'   x = c(1, 2, NA),
 #'   y = c(NA, NA, NA)) |>
 #'   remove_quiet()
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @export
-remove_quiet <- \(df, ...) { janitor::remove_empty(df, which = c("rows", "cols"), ...) }
+remove_quiet <- function(df, ...) {
+  janitor::remove_empty(df, which = c("rows", "cols"), ...)
+}
 
-#' Coerce glue() output to character
+#' Coerce glue output to character
+#'
+#' @param ... dots to pass to glue::glue()
+#' @returns `<chr>` vector
+#' @keywords helpers
+#' @family tidyverse
+#' @export
+glue_chr <- function(...) {
+  as.character(glue::glue(..., .envir = parent.frame(1)))
+}
+
+#' Coerce glue_data output to character
 #'
 #' @param ... dots to pass to glue function
-#'
+#' @param x `<vec>` vector to pass to glue::glue_data()
 #' @returns `<chr>` vector
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family tidyverse
-#'
 #' @export
-glue_chr <- \(...) { as.character(glue::glue(..., .envir = parent.frame(1))) }
-
-#' Coerce glue_data() output to character
-#'
-#' @param ... dots to pass to glue function
-#'
-#' @param .x `<vec>` vector to pass to glue_data()
-#'
-#' @returns `<chr>` vector
-#'
-#' @autoglobal
-#'
-#' @keywords helpers
-#'
-#' @family tidyverse
-#'
-#' @export
-glue_data_chr <- \(.x, ...) { as.character(glue::glue_data(.x = .x, ..., .envir = parent.frame(1))) }
+glue_data_chr <- function(x, ...) {
+  as.character(glue::glue_data(.x = x, ..., .envir = parent.frame(1)))
+}
 
 #' Split a `<tibble>` by Groups with Named List Output
 #'
@@ -80,13 +59,10 @@ glue_data_chr <- \(.x, ...) { as.character(glue::glue_data(.x = .x, ..., .envir 
 #' from the unique combinations of the grouping variables.
 #'
 #' @param df `<tibble>` or `<data.frame>` to split
-#'
 #' @param ... One or more unquoted variables by which to group and then split
 #'   `df`. Variables can be separated by commas.
-#'
 #' @returns named `<list>` of tibbles, the names of which are derived from the
 #'   unique combinations of grouping variables, separated by "_".
-#'
 #' @examples
 #' (x <- dplyr::tibble(
 #'   zip = c("Data_Weekly.zip",
@@ -100,22 +76,18 @@ glue_data_chr <- \(.x, ...) { as.character(glue::glue_data(.x = .x, ..., .envir 
 #'     "Deactivated.xlsx")))
 #'
 #' named_group_split(x, zip)
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family tidyverse
-#'
 #' @export
 named_group_split <- \(df, ...) {
-
   grouped <- dplyr::group_by(df, ...)
 
   names <- rlang::inject(
     paste(
       !!!dplyr::group_keys(grouped),
-      sep = "_"))
+      sep = "_"
+    )
+  )
 
   grouped |>
     dplyr::group_split() |>
@@ -126,41 +98,25 @@ named_group_split <- \(df, ...) {
 #' Search a data frame column by string
 #'
 #' @param data `<data.frame>` or `<tibble>`
-#'
 #' @param column `<chr>` string, column to search
-#'
 #' @param search `<chr>` string to search for, can be a regex
-#'
 #' @param ignore `<lgl>` ignore case, default is `TRUE`
-#'
-#' @param ... additional arguments
-#'
 #' @returns `<data.frame>` or `<tibble>`
-#'
 #' @examples
 #' (x <- dplyr::tibble(y = 1:10, z = letters[1:10]))
-#'
 #' search_for(data = x, column = "z", search = "[a|j]")
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family tidyverse
-#'
 #' @export
-search_for <- function(data,
-                       column,
-                       search,
-                       ignore = TRUE,
-                       ...) {
+search_for <- function(data, column, search, ignore = TRUE) {
   dplyr::filter(
     data,
     stringr::str_detect(
       !!rlang::sym(column),
       stringr::regex(
         search,
-        ignore_case = ignore)
+        ignore_case = ignore
+      )
     )
   )
 }
@@ -168,46 +124,31 @@ search_for <- function(data,
 #' Coerce all columns to type character
 #'
 #' @param data `<data.frame>`
-#'
 #' @returns `<data.frame>` with columns coerced to character
-#'
 #' @examples
 #' (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-#'
 #' columns_to_character(x)
-#'
-#' @autoglobal
-#'
 #' @keywords helpers
-#'
 #' @family tidyverse
-#'
 #' @export
 columns_to_character <- function(data) {
-
-  stopifnot(inherits(data, "data.frame"))
-
   dplyr::mutate(
     data,
     dplyr::across(
       dplyr::everything(),
-      as.character))
+      as.character
+    )
+  )
 }
 
 #' Return data.frame of column types
 #'
 #' @param data `<data.frame>`
-#'
 #' @returns `<data.frame>` or `<tibble>`
-#'
 #' @examples
 #' (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-#'
 #' data_types(x)
-#'
 #' @export
-#'
-#' @autoglobal
 data_types <- function(data) {
   dplyr::tibble(
     column = names(data),
@@ -219,83 +160,61 @@ data_types <- function(data) {
 #' Pivot data frame to long format for easy printing
 #'
 #' @param data `<data.frame>`
-#'
 #' @returns a `<data.frame>` or `<tibble>` in long format
-#'
 #' @examples
 #' (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-#'
 #' display_long(x)
-#'
-#' @autoglobal
-#'
 #' @export
 display_long <- function(data) {
-
   tidyr::pivot_longer(
-      data = columns_to_character(data),
-      cols = dplyr::everything())
+    data = columns_to_character(data),
+    cols = dplyr::everything()
+  )
 }
 
 #' Combine multiple columns into one
 #'
 #' @param data `<data.frame>` or `<tibble>`
-#'
 #' @param name new column name, unquoted, default is `combined`
-#'
 #' @param columns `<chr>` vector of columns to combine
-#'
 #' @param sep separator between combined row data, default is `"-"`
-#'
 #' @returns A `<tibble>` with combined columns
-#'
 #' @examples
 #' x <- mock_forager()
-#'
 #' x[1, 1] <- ""
-#'
 #' combine(x, payer, c("payer", "id"))
-#'
-#' @autoglobal
-#'
 #' @export
 combine <- function(data, name = combined, columns, sep = "-") {
-
   x <- tidyr::unite(
     data,
     col = {{ name }},
     dplyr::any_of(columns),
     remove = TRUE,
     na.rm = TRUE,
-    sep = sep)
+    sep = sep
+  )
 
-    dplyr::mutate(
-      x,
-      {{ name }} := dplyr::na_if(
-        {{ name }}, ""))
+  dplyr::mutate(
+    x,
+    {{ name }} := dplyr::na_if(
+      {{ name }},
+      ""
+    )
+  )
 }
 
 #' Count and calculate proportion of each group
 #'
 #' @param df A `<data.frame>` or `<tibble>`
-#'
 #' @param var A `<character>` or `<symbol>` specifying the column to count
-#'
 #' @param sort A `<logical>` indicating whether to sort the output by frequency,
 #'   default is `FALSE`
-#'
 #' @param na.rm A `<logical>` indicating whether to remove missing values from
 #'   the count, default is `FALSE`
-#'
 #' @examples
-#' mock_forager() |>
-#'   count_prop(payer, sort = TRUE)
-#'
-#' @autoglobal
-#'
+#' count_prop(mock_forager(), payer, sort = TRUE)
 #' @export
 count_prop <- function(df, var, sort = FALSE, na.rm = FALSE) {
-
   dplyr::count(df, {{ var }}, sort = sort) |>
     dplyr::mutate(prop = n / sum(n, na.rm = na.rm))
 }
@@ -303,29 +222,16 @@ count_prop <- function(df, var, sort = FALSE, na.rm = FALSE) {
 #' Count and calculate proportion of each group
 #'
 #' @param df A `<data.frame>` or `<tibble>`
-#'
 #' @param rows A `<character>` or `<symbol>` specifying the rows to count
-#'
 #' @param cols A `<character>` or `<symbol>` specifying the columns to count
-#'
 #' @param sort A `<logical>` indicating whether to sort the output by frequency,
 #'   default is `FALSE`
-#'
 #' @param na.rm A `<logical>` indicating whether to remove missing values from
 #'   the count, default is `FALSE`
-#'
 #' @examples
-#' mock_forager(10) |>
-#'   count_prop_multi(
-#'   c(class),
-#'   payer,
-#'   sort = TRUE)
-#'
-#' @autoglobal
-#'
+#' count_prop_multi(mock_forager(10), c(class), payer, sort = TRUE)
 #' @export
 count_prop_multi <- function(df, rows, cols, sort = FALSE, na.rm = FALSE) {
-
   dplyr::count(df, dplyr::pick(c({{ rows }}, {{ cols }})), sort = sort) |>
     dplyr::mutate(prop = n / sum(n, na.rm = na.rm))
 }
@@ -333,20 +239,12 @@ count_prop_multi <- function(df, rows, cols, sort = FALSE, na.rm = FALSE) {
 #' Count rows and columns and pivot to wide format
 #'
 #' @param df A `<data.frame>` or `<tibble>`
-#'
 #' @param rows A `<character>` or `<symbol>` specifying the rows to count
-#'
 #' @param cols A `<character>` or `<symbol>` specifying the columns to count
-#'
 #' @examples
-#' mock_forager(10) |>
-#'   count_wide(c(class), payer)
-#'
-#' @autoglobal
-#'
+#' count_wide(mock_forager(10), c(class), payer)
 #' @export
 count_wide <- function(df, rows, cols) {
-
   df |>
     dplyr::count(
       dplyr::pick(
@@ -354,9 +252,9 @@ count_wide <- function(df, rows, cols) {
       )
     ) |>
     tidyr::pivot_wider(
-      names_from  = {{ cols }},
+      names_from = {{ cols }},
       values_from = n,
-      names_sort  = TRUE,
+      names_sort = TRUE,
       values_fill = 0
     )
 }
@@ -364,19 +262,12 @@ count_wide <- function(df, rows, cols) {
 #' Summary statistics
 #'
 #' @param df data frame
-#'
 #' @param condition filter condition, i.e. `patient == "new"`
-#'
 #' @param group_vars variables to group by, i.e. `c(specialty, state, hcpcs, cost)`
-#'
 #' @param summary_vars variables to summarise, i.e. `c(min, max, mode, range)`
-#'
 #' @param arr column to arrange data by, i.e. `cost`
-#'
 #' @param digits Number of digits to round to, default is 3
-#'
 #' @returns A `<tibble>` with the summarized data
-#'
 #' @examples
 #' x <- dplyr::tibble(
 #'    provider = sample(c("A", "B", "C"), size = 200, replace = TRUE),
@@ -390,27 +281,33 @@ count_wide <- function(df, rows, cols) {
 #'    group_vars   = provider,
 #'    summary_vars = c(charges, payment),
 #'    arr          = provider)
-#' @autoglobal
-#'
 #' @export
-summary_stats <- function(df,
-                          condition = NULL,
-                          group_vars = NULL,
-                          summary_vars = NULL,
-                          arr = NULL,
-                          digits = 3) {
-
+summary_stats <- function(
+  df,
+  condition = NULL,
+  group_vars = NULL,
+  summary_vars = NULL,
+  arr = NULL,
+  digits = 3
+) {
   df |>
     dplyr::filter({{ condition }}) |>
     dplyr::summarise(
-      dplyr::across({{ summary_vars }},
-                    list(median = \(x) stats::median(x, na.rm = TRUE),
-                         mean = \(x) mean(x, na.rm = TRUE),
-                         sd = \(x) stats::sd(x, na.rm = TRUE)),
-                    .names = "{.col}_{.fn}"),
+      dplyr::across(
+        {{ summary_vars }},
+        list(
+          median = \(x) stats::median(x, na.rm = TRUE),
+          mean = \(x) mean(x, na.rm = TRUE),
+          sd = \(x) stats::sd(x, na.rm = TRUE)
+        ),
+        .names = "{.col}_{.fn}"
+      ),
       n = dplyr::n(),
-      .by = ({{ group_vars }})) |>
+      .by = ({{ group_vars }})
+    ) |>
     dplyr::arrange(dplyr::desc({{ arr }})) |>
     dplyr::mutate(dplyr::across(
-      dplyr::where(is.double), ~roundup(., d = digits)))
+      dplyr::where(is.double),
+      ~ roundup(., d = digits)
+    ))
 }

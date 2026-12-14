@@ -2,18 +2,18 @@
 % Please edit documentation in R/tidyverse.R
 \name{glue_chr}
 \alias{glue_chr}
-\title{Coerce glue() output to character}
+\title{Coerce glue output to character}
 \usage{
 glue_chr(...)
 }
 \arguments{
-\item{...}{dots to pass to glue function}
+\item{...}{dots to pass to glue::glue()}
 }
 \value{
 \verb{<chr>} vector
 }
 \description{
-Coerce glue() output to character
+Coerce glue output to character
 }
 \seealso{
 Other tidyverse:

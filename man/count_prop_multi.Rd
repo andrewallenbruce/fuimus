@@ -23,10 +23,5 @@ the count, default is \code{FALSE}}
 Count and calculate proportion of each group
 }
 \examples{
-mock_forager(10) |>
-  count_prop_multi(
-  c(class),
-  payer,
-  sort = TRUE)
-
+count_prop_multi(mock_forager(10), c(class), payer, sort = TRUE)
 }

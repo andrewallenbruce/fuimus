@@ -23,9 +23,6 @@ Combine multiple columns into one
 }
 \examples{
 x <- mock_forager()
-
 x[1, 1] <- ""
-
 combine(x, payer, c("payer", "id"))
-
 }

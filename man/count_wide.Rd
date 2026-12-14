@@ -17,7 +17,5 @@ count_wide(df, rows, cols)
 Count rows and columns and pivot to wide format
 }
 \examples{
-mock_forager(10) |>
-  count_wide(c(class), payer)
-
+count_wide(mock_forager(10), c(class), payer)
 }

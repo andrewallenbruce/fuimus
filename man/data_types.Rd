@@ -17,7 +17,5 @@ Return data.frame of column types
 }
 \examples{
 (x <- dplyr::tibble(int = c(1:9, NA_integer_), chr = letters[1:10], date = Sys.Date()))
-
 data_types(x)
-
 }
