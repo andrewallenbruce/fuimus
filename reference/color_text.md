@@ -1,6 +1,6 @@
 # Color text using HTML color styling
 
-Useful in conjuction with ggtext and glue
+Useful in conjunction with `ggtext` and `glue`
 
 ## Usage
 

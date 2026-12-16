@@ -39,10 +39,7 @@ ggplot2 density plot
 ``` r
 ggplot2::diamonds |> density(carat)
 
-
 ggplot2::diamonds |> density(carat, cut)
 
-
 ggplot2::diamonds |> density(carat, cut, clarity)
-
 ```

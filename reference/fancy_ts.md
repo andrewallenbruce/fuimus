@@ -59,7 +59,5 @@ df
 #> 10 2022-01-07 dist1      2.45 
 #> # ℹ 140 more rows
 
-fancy_ts(df, value, dist_name) +
-gg_theme()
-
+fancy_ts(df, value, dist_name) + gg_theme()
 ```

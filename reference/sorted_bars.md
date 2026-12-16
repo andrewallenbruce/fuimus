@@ -27,8 +27,5 @@ object
 ## Examples
 
 ``` r
-ggplot2::diamonds |>
-  sorted_bars(cut) +
-  gg_theme()
-
+sorted_bars(ggplot2::diamonds, cut) + gg_theme()
 ```
