@@ -1,19 +1,13 @@
 #' gt Marks
 #'
 #' @param gt_tbl A `<gt_tbl>` object
-#'
 #' @param cols columns to target
-#'
 #' @returns A `<gt_tbl>` object with marks
-#'
 #' @examples
 #' dplyr::tibble(pass = c(TRUE, FALSE, TRUE, FALSE)) |>
 #'   gt::gt() |>
 #'   gt_marks(cols = pass)
-#'
 #' @export
-#'
-#' @autoglobal
 gt_marks <- function(gt_tbl, cols) {
   gt_tbl |>
     gt::text_case_when(
@@ -40,19 +34,13 @@ gt_marks <- function(gt_tbl, cols) {
 
 #' Color text using HTML color styling
 #'
-#' Useful in conjuction with ggtext and glue
+#' Useful in conjunction with `ggtext` and `glue`
 #'
 #' @param text `<character>` string of text to
-#'
 #' @param hex_code `<character>` string, color hex code
-#'
 #' @returns `<character>` string
-#'
 #' @examples
 #' color_text("Hello there!", "#BD43BF")
-#'
-#' @autoglobal
-#'
 #' @export
 color_text <- function(text, hex_code) {
   paste0(
@@ -67,18 +55,10 @@ color_text <- function(text, hex_code) {
 #' Sorted Bar Chart
 #'
 #' @param df data frame
-#'
 #' @param var column to plot
-#'
 #' @returns A [ggplot2][ggplot2::ggplot2-package] object
-#'
 #' @examples
-#' ggplot2::diamonds |>
-#'   sorted_bars(cut) +
-#'   gg_theme()
-#'
-#' @autoglobal
-#'
+#' sorted_bars(ggplot2::diamonds, cut) + gg_theme()
 #' @export
 sorted_bars <- function(df, var) {
   df |>
@@ -100,19 +80,12 @@ sorted_bars <- function(df, var) {
 #' Histogram
 #'
 #' @param df data frame
-#'
 #' @param var var
-#'
 #' @param binwidth `<numeric>` binwidth
-#'
 #' @returns ggplot2 histogram
-#'
 #' @examples
 #' ggplot2::diamonds |>
 #'   histogram(carat, 0.1)
-#'
-#' @autoglobal
-#'
 #' @export
 histogram <- function(df, var, binwidth) {
   label <- rlang::englue("A histogram of {{var}} with binwidth {binwidth}")
@@ -130,26 +103,15 @@ histogram <- function(df, var, binwidth) {
 #' Density plot
 #'
 #' @param df df
-#'
 #' @param var var
-#'
 #' @param color color var
-#'
 #' @param facets facets var
-#'
 #' @param binwidth binwidth
-#'
 #' @returns ggplot2 density plot
-#'
 #' @examples
 #' ggplot2::diamonds |> density(carat)
-#'
 #' ggplot2::diamonds |> density(carat, cut)
-#'
 #' ggplot2::diamonds |> density(carat, cut, clarity)
-#'
-#' @autoglobal
-#'
 #' @export
 density <- function(df, var, color, facets, binwidth = 0.1) {
   df |>
@@ -173,13 +135,9 @@ density <- function(df, var, color, facets, binwidth = 0.1) {
 #' Plots a fancy time series
 #'
 #' @param df data.frame
-#'
 #' @param val value var
-#'
 #' @param group group var
-#'
 #' @returns A [tibble][tibble::tibble-package] with the summarized data
-#'
 #' @examples
 #' df <- dplyr::tibble(
 #'    dist1 = sort(rnorm(50, 5, 2)),
@@ -196,12 +154,8 @@ density <- function(df, var, color, facets, binwidth = 0.1) {
 #'
 #' df
 #'
-#' fancy_ts(df, value, dist_name) +
-#' gg_theme()
-#'
+#' fancy_ts(df, value, dist_name) + gg_theme()
 #' @export
-#'
-#' @autoglobal
 fancy_ts <- function(df, val, group) {
   labs <- df |>
     dplyr::group_by({{ group }}) |>
@@ -223,14 +177,8 @@ fancy_ts <- function(df, val, group) {
 #' ggplot2 theme
 #'
 #' @returns ggplot theme
-#'
 #' @examples
-#' ggplot2::diamonds |>
-#' histogram(carat, 0.1) +
-#' gg_theme()
-#'
-#' @autoglobal
-#'
+#' histogram(ggplot2::diamonds, carat, 0.1) + gg_theme()
 #' @export
 gg_theme <- function() {
   ggplot2::theme_minimal(

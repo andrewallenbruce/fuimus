@@ -15,9 +15,8 @@ color_text(text, hex_code)
 \verb{<character>} string
 }
 \description{
-Useful in conjuction with ggtext and glue
+Useful in conjunction with \code{ggtext} and \code{glue}
 }
 \examples{
 color_text("Hello there!", "#BD43BF")
-
 }

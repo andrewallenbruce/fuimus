@@ -22,5 +22,4 @@ Histogram
 \examples{
 ggplot2::diamonds |>
   histogram(carat, 0.1)
-
 }

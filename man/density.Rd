@@ -25,9 +25,6 @@ Density plot
 }
 \examples{
 ggplot2::diamonds |> density(carat)
-
 ggplot2::diamonds |> density(carat, cut)
-
 ggplot2::diamonds |> density(carat, cut, clarity)
-
 }

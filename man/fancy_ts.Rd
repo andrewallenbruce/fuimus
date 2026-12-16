@@ -35,7 +35,5 @@ tidyr::pivot_longer(
 
 df
 
-fancy_ts(df, value, dist_name) +
-gg_theme()
-
+fancy_ts(df, value, dist_name) + gg_theme()
 }

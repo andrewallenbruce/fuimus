@@ -21,5 +21,4 @@ gt Marks
 dplyr::tibble(pass = c(TRUE, FALSE, TRUE, FALSE)) |>
   gt::gt() |>
   gt_marks(cols = pass)
-
 }

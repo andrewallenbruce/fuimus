@@ -13,8 +13,5 @@ ggplot theme
 ggplot2 theme
 }
 \examples{
-ggplot2::diamonds |>
-histogram(carat, 0.1) +
-gg_theme()
-
+histogram(ggplot2::diamonds, carat, 0.1) + gg_theme()
 }
