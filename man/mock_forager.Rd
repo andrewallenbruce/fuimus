@@ -23,7 +23,6 @@ mock_forager(rows = 5)
 }
 \seealso{
 Other mock:
-\code{\link[=mock_provider]{mock_provider()}},
-\code{\link[=random_npi_generator]{random_npi_generator()}}
+\code{\link[=mock_provider]{mock_provider()}}
 }
 \concept{mock}

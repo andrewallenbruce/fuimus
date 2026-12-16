@@ -6,7 +6,6 @@
 #'
 #' @export
 update_personal_packages <- function() {
-
   pkgs <- c(
     "arknpi",
     "arkrvu",
@@ -20,7 +19,9 @@ update_personal_packages <- function() {
     "defogger",
     "forager",
     "fuimus",
+    "hcc",
     "northstar",
+    "npis",
     "pathologie",
     "procedural",
     "provider",
@@ -33,7 +34,8 @@ update_personal_packages <- function() {
       "andrewallenbruce/{pkgs}"
     ),
     upgrade = TRUE,
-    ask = FALSE)
+    ask = FALSE
+  )
 }
 
 #' Initialize a new R package
@@ -51,22 +53,23 @@ update_personal_packages <- function() {
 #'
 #' @export
 initialize_package <- \(pkgname) {
-
-  local  <- "C:/Users/Andrew/Desktop/Repositories/"
+  local <- "C:/Users/Andrew/Desktop/Repositories/"
   github <- "https://github.com/andrewallenbruce/"
 
   usethis::create_package(
-    path   = glue::glue("{local}{pkgname}"),
+    path = glue::glue("{local}{pkgname}"),
     fields = list(
-      Package     = glue::glue("{pkgname}"),
+      Package = glue::glue("{pkgname}"),
       "Authors@R" = utils::person(
-        given     = c("Andrew", "Allen"),
-        family    = "Bruce",
-        email     = "andrewallenbruce@gmail.com",
-        role      = c("aut", "cre", "cph")),
+        given = c("Andrew", "Allen"),
+        family = "Bruce",
+        email = "andrewallenbruce@gmail.com",
+        role = c("aut", "cre", "cph")
+      ),
       Maintainer = "Andrew Allen Bruce <andrewallenbruce@gmail.com>",
-      URL        = glue::glue("{github}{pkgname}"),
-      BugReports = glue::glue("{github}{pkgname}/issues"))
+      URL = glue::glue("{github}{pkgname}"),
+      BugReports = glue::glue("{github}{pkgname}/issues")
+    )
   )
 }
 
@@ -85,7 +88,6 @@ initialize_package <- \(pkgname) {
 #'
 #' @export
 git_commit <- \(msg) {
-
   files <- gert::git_status()
 
   files_to_stage <- files |>
@@ -100,5 +102,4 @@ git_commit <- \(msg) {
   gert::git_commit_all(message = msg)
   fledge::bump_version()
   # gert::git_push()
-
 }
