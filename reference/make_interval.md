@@ -35,5 +35,5 @@ dplyr::tibble(date = lubridate::today() - 366) |>
 #> # A tibble: 1 × 4
 #>   date       interval                       period            timelength_days
 #>   <date>     <Interval>                     <Period>                    <dbl>
-#> 1 2025-12-13 2025-12-13 UTC--2026-12-14 UTC 1y 0m 1d 0H 0M 0S             366
+#> 1 2025-12-15 2025-12-15 UTC--2026-12-16 UTC 1y 0m 1d 0H 0M 0S             366
 ```

@@ -1,5 +1,9 @@
 # Changelog
 
+## fuimus 0.0.6.9004
+
+- unexported `check_*` functions
+
 ## fuimus 0.0.6.9003
 
 - fix:
@@ -11,10 +15,6 @@
 
 - refactored
   [`add_counties()`](https://andrewallenbruce.github.io/fuimus/reference/add_counties.md)
-- tidying up
-- bumped dependencies, including R (4.3.0)
-- added `ccn` to
-  [`update_personal_packages()`](https://andrewallenbruce.github.io/fuimus/reference/update_personal_packages.md)
 
 ## fuimus 0.0.6
 

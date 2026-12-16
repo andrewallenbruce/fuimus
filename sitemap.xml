@@ -16,11 +16,7 @@
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/bracks.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/change.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/change_lagged.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/check_chars_numeric.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/check_class.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/check_first_char.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/check_length.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/check_nchars_10.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/chg_abs.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/chg_pct.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/clean_number.html</loc></url>
@@ -50,7 +46,6 @@
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/expand_date_range.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/false.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/fancy_ts.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/find_common_order.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/gchop.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/gelm.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/geomean.html</loc></url>
@@ -71,8 +66,6 @@
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/initialize_package.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/interpolate.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/invert_named.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/is_valid_npi.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/is_valid_npi2.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/list_pins.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/make_interval.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/max_vlen.html</loc></url>
@@ -93,7 +86,6 @@
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/percentage_change.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/percentage_difference.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/print_ls.html</loc></url>
-<url><loc>https://andrewallenbruce.github.io/fuimus/reference/random_npi_generator.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/random_string.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/rate_of_return.html</loc></url>
 <url><loc>https://andrewallenbruce.github.io/fuimus/reference/remove_all_na.html</loc></url>

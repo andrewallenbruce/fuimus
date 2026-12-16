@@ -14,26 +14,6 @@
 - [`change_lagged()`](https://andrewallenbruce.github.io/fuimus/reference/change_lagged.md)
   : Calculate lagged values by column
 
-- [`check_chars_numeric()`](https://andrewallenbruce.github.io/fuimus/reference/check_chars_numeric.md)
-  :
-
-  Check that `x` contains numbers only
-
-- [`check_first_char()`](https://andrewallenbruce.github.io/fuimus/reference/check_first_char.md)
-  :
-
-  Check that `x` begin with 1 or 2
-
-- [`check_length()`](https://andrewallenbruce.github.io/fuimus/reference/check_length.md)
-  :
-
-  Check length of `x` is 1
-
-- [`check_nchars_10()`](https://andrewallenbruce.github.io/fuimus/reference/check_nchars_10.md)
-  :
-
-  Check that `x` is 10 characters long
-
 - [`chg_abs()`](https://andrewallenbruce.github.io/fuimus/reference/chg_abs.md)
   : Lagged absolute change
 
@@ -115,9 +95,6 @@
 - [`fancy_ts()`](https://andrewallenbruce.github.io/fuimus/reference/fancy_ts.md)
   : Plots a fancy time series
 
-- [`find_common_order()`](https://andrewallenbruce.github.io/fuimus/reference/find_common_order.md)
-  : Determine a common ordering from a set of vectors
-
 - [`gchop()`](https://andrewallenbruce.github.io/fuimus/reference/gchop.md)
   : Chop Vector by Group
 
@@ -149,12 +126,6 @@
 
 - [`interpolate()`](https://andrewallenbruce.github.io/fuimus/reference/interpolate.md)
   : Linearly interpolate values between two points
-
-- [`is_valid_npi()`](https://andrewallenbruce.github.io/fuimus/reference/is_valid_npi.md)
-  : Validate NPIs (v1)
-
-- [`is_valid_npi2()`](https://andrewallenbruce.github.io/fuimus/reference/is_valid_npi2.md)
-  : Validate NPIs (v2)
 
 - [`make_interval()`](https://andrewallenbruce.github.io/fuimus/reference/make_interval.md)
   : Create interval, period and time length columns from a start and end
@@ -194,9 +165,6 @@
 
 - [`print_ls()`](https://andrewallenbruce.github.io/fuimus/reference/print_ls.md)
   : Print a named list
-
-- [`random_npi_generator()`](https://andrewallenbruce.github.io/fuimus/reference/random_npi_generator.md)
-  : Generate random NPIs
 
 - [`rate_of_return()`](https://andrewallenbruce.github.io/fuimus/reference/rate_of_return.md)
   : Lagged rate of return
